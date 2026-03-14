@@ -8,16 +8,17 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour, IMovable
 {
     [SerializeField] private PlayerUnit _playerUnit;
+    private CharacterController _characterController => _playerUnit.CharacterController;
+    private CinemachineCamera _camera => _playerUnit.Camera;
 
     private float _characterSpeed;
     private float _sprintMultiplier;
     private float _heightJump;
 
     private float _characterVerticalSpeed;
-    [SerializeField] private float _gravityForce = 10f;
+    [SerializeField] private float _gravityForce = 10f; // Сделать гравитацию в отдельном скрипте
 
-    private CharacterController _characterController => _playerUnit.CharacterController;
-    private CinemachineCamera _camera => _playerUnit.Camera;
+    
 
     private Vector3 _moveDirection;
     private Vector2 _moveKeyOrientation;
