@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.UI;
 
-public class TestInteract : MonoBehaviour, IInteractable
+public class TestInteract : WorkStation, IInteractable
 {
-    public void Interact()
+    public override string _textToInteract => "Use test station";
+
+    public override void Interact()
     {
         Debug.Log("Using");
     }
