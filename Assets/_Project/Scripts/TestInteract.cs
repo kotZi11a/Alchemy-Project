@@ -1,12 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TestInteract : WorkStation, IInteractable
+public class TestInteract : MonoBehaviour, IWorkStation, IInteractable
 {
-    public override string _textToInteract => "Use test station";
-
-    public override void Interact()
+    public void Interact(PlayerUnit interactor)
     {
-        Debug.Log("Using");
+        OpenWorkStationMenu(interactor);
+    }
+
+    public void OpenWorkStationMenu(PlayerUnit interactor)
+    {
+        //Сменить слой управления на другой
+        Debug.Log("Opening WorkStation Menu");
     }
 }
